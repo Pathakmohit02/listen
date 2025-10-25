@@ -1,0 +1,65 @@
+.testimonial-section {
+  background-color: #fff; /* Color from image background */
+  padding: 50px 20px;
+  text-align: center;
+  font-family: Arial, sans-serif; /* Placeholder */
+  color: #333;
+}
+
+.testimonial-header {
+  margin-bottom: 40px;
+}
+
+.testimonial-header h2 {
+  font-size: 2em;
+  margin-bottom: 5px;
+  color: #333;
+}
+
+.testimonial-header h3 {
+  font-size: 1.5em;
+  margin-top: 0;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.testimonial-header h4 {
+  font-size: 1.2em;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.overall-rating {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.overall-star {
+  color: #f8c002; /* Filled star color */
+  font-size: 1.5em;
+  margin: 0 2px;
+}
+
+.overall-rating p {
+  margin: 0;
+  margin-left: 10px;
+  color: #333;
+}
+
+.overall-rating span {
+  font-weight: bold;
+}
+
+.google-logo {
+  width: 100px;
+  margin-top: 10px;
+}
+
+.testimonial-cards-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}

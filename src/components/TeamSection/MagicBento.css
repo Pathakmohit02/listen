@@ -1,0 +1,99 @@
+.magic-bento-container {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.2s ease-out;
+  transform-style: preserve-3d;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  flex: 0 0 calc(33.33% - 40px); /* Three cards per row, adjusting for gap */
+  max-width: calc(33.33% - 40px);
+}
+
+.magic-bento-container.hovered {
+  box-shadow: 0 8px 12px rgba(0, 0, 0, 0.15);
+}
+
+.magic-bento-container.clicked {
+  transform: scale(0.98);
+  transition: transform 0.1s ease-in-out;
+}
+
+.bento-border-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  padding: 1px;
+  background: radial-gradient(
+    400px circle at var(--mouse-x) var(--mouse-y),
+    rgba(var(--glow-color), 0.6) 0%,
+    transparent 70%
+  );
+  mask: linear-gradient(black, black) content-box, linear-gradient(black, black);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.bento-spotlight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  will-change: background;
+}
+
+.bento-star {
+  position: absolute;
+  background-color: white;
+  border-radius: 50%;
+  opacity: 0;
+  animation: sparkle 1s forwards;
+  pointer-events: none;
+}
+
+@keyframes sparkle {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+}
+
+.bento-text-autohide {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0) 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease-out;
+}
+
+.magic-bento-container.hovered .bento-text-autohide {
+  opacity: 1;
+}
+
+.bento-content {
+  position: relative;
+  z-index: 1;
+  padding: 20px;
+  /* Add your default content styling here */
+}
+
+@media (max-width: 1024px) {
+  .magic-bento-container {
+    flex: 0 0 calc(50% - 40px); /* Two cards per row */
+    max-width: calc(50% - 40px);
+  }
+}
+
+@media (max-width: 768px) {
+  .magic-bento-container {
+    flex: 0 0 80%; /* Single card per row, wider */
+    max-width: 80%;
+  }
+}

@@ -1,0 +1,103 @@
+.testimonial-card {
+  background-color: white;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  margin: 10px;
+  width: 280px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-family: Arial, sans-serif; /* Placeholder, will refine with exact font */
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+}
+
+.user-image {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  margin-right: 10px;
+  object-fit: cover;
+}
+
+.user-initial {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #c0c0c0; /* Placeholder color */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-weight: bold;
+  font-size: 1.2em;
+  margin-right: 10px;
+}
+
+.user-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.user-name {
+  font-weight: bold;
+  margin: 0;
+  color: #333;
+}
+
+.review-date {
+  font-size: 0.8em;
+  color: #777;
+  margin: 0;
+}
+
+.google-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.rating {
+  margin-bottom: 10px;
+}
+
+.star {
+  color: #ccc; /* Empty star color */
+  font-size: 1.2em;
+}
+
+.star.filled {
+  color: #f8c002; /* Filled star color */
+}
+
+.review-text {
+  font-size: 0.9em;
+  color: #555;
+  line-height: 1.4;
+  margin-bottom: 15px;
+}
+
+.read-more-button {
+  background: none;
+  border: none;
+  color: #007b7f; /* Link color */
+  cursor: pointer;
+  text-align: left;
+  padding: 0;
+  font-size: 0.9em;
+  align-self: flex-start;
+}
+
+.read-more-button:hover {
+  text-decoration: underline;
+}

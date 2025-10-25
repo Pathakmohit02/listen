@@ -1,0 +1,97 @@
+.team-section {
+  width: 100vw;
+  min-height: 100vh;
+  background-color: #fff; /* White background as per image */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 5vw; 
+  text-align: center;
+}
+
+.team-section h2 {
+  font-size: 2.8rem; 
+  color: black; 
+  margin-bottom: 60px;
+  font-weight: 700;
+}
+
+.team-container {
+  display: flex;
+  flex-wrap: wrap; 
+  justify-content: center;
+  gap: 40px; 
+  max-width: 1200px; 
+}
+
+.team-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 25px;
+  border-radius: 15px;
+  background-color: transparent; /* No background on card */
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.team-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); /* Subtle shadow on hover */
+}
+
+
+.team-card h3 {
+  font-size: 1.4rem;
+  color: #007b7f; /* Blue color for names */
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.team-card p {
+  font-size: 1rem;
+  color: #777;
+  margin: 0;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.read-more-button {
+  background-color: #f0f0f0;
+  color: #333;
+  padding: 10px 20px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.read-more-button:hover {
+  background-color: #e0e0e0;
+  border-color: #999;
+}
+
+@media (max-width: 768px) {
+  .team-section {
+    padding: 60px 3vw;
+  }
+  .team-section h2 {
+    font-size: 2.2rem;
+    margin-bottom: 40px;
+  }
+  .team-container {
+    gap: 30px;
+  }
+  .team-card {
+    flex: 0 0 80%; /* Single card per row, wider */
+    max-width: 80%;
+  }
+  .team-card h3 {
+    font-size: 1.2rem;
+  }
+  .team-card p {
+    font-size: 0.9rem;
+  }
+}

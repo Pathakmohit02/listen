@@ -1,0 +1,250 @@
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2rem;
+  background: #fff;
+  min-height: 70px;
+  height: 70px;
+  position: fixed;
+  width: 100%;
+  top: 0;
+  left: 0;
+  z-index: 10; /* Ensure Navbar is above the hero section */
+  box-sizing: border-box;
+  transition: height 0.3s ease, background 0.3s ease, border-radius 0.3s ease, transform 0.3s ease;
+}
+
+.navbar__left-content {
+  display: flex;
+  align-items: center;
+  gap: 30px; /* Adjust this gap to control distance between logo and links */
+}
+
+.navbar__logo {
+  display: flex;
+  align-items: center;
+  min-width: 150px; /* Adjusted min-width for logo area */
+  transition: transform 0.3s ease;
+  position: relative;
+  z-index: 15;
+}
+.navbar__logo img {
+  height: 48px;
+  margin-right: 12px;
+}
+
+.navbar__links {
+  display: flex;
+  align-items: center;
+  gap: 25px; /* Adjusted gap for better spacing */
+  font-size: 1rem; /* Adjusted font size */
+  font-weight: 400;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none; 
+}
+
+.navbar__links::-webkit-scrollbar {
+  display: none;
+}
+
+.navbar__links a,
+.dropbtn {
+  color: #222; /* Black text */
+  text-decoration: none;
+  padding: 5px 8px; /* Adjusted padding */
+  transition: color 0.3s ease, background-color 0.3s ease; 
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.navbar__links a:hover,
+.dropbtn:hover {
+  color: #05c3ca; /* Accent color for hover */
+  background-color: rgba(5, 195, 202, 0.1); /* Subtle background on hover */
+  border-radius: 5px;
+}
+
+.navbar__button {
+  background: #007b7f;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 500;
+  padding: 0.7rem 2rem;
+  border: none;
+  border-radius: 50px;
+  text-decoration: none;
+  transition: background 0.2s, box-shadow 0.2s, transform 0.3s ease;
+  position: relative;
+  z-index: 15;
+}
+.navbar__button:hover {
+  background: rgb(32, 32, 143);
+  box-shadow: 0 4px 16px rgba(5,195,202,0.1);
+}
+
+.navbar__hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 40px;
+  height: 40px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  z-index: 20;
+}
+.navbar__hamburger span {
+  display: block;
+  width: 26px;
+  height: 3px;
+  margin: 4px 0;
+  background: #222;
+  border-radius: 3px;
+  transition: 0.3s;
+}
+.navbar__hamburger.open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.navbar__hamburger.open span:nth-child(2) {
+  opacity: 0;
+}
+.navbar__hamburger.open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+@media (max-width: 900px) {
+  .navbar__links {
+    gap: 24px;
+    font-size: 1.04rem;
+  }
+  .navbar__button {
+    padding: 0.65rem 1.1rem;
+    font-size: 1.04rem;
+  }
+}
+
+@media (max-width: 700px) {
+  .navbar {
+    flex-wrap: wrap;
+    padding: 0 1rem;
+    min-height: 60px;
+    position: fixed;
+  }
+  .navbar__logo img {
+    height: 38px;
+  }
+  .navbar__brand {
+    font-size: 1rem;
+  }
+  .navbar__links {
+    position: absolute;
+    top: 68px;
+    left: 0;
+    width: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    background: #fff;
+    padding: 1.7rem 1.3rem;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.07);
+    gap: 18px;
+    display: none;
+  }
+  .navbar__links.active {
+    display: flex;
+  }
+  .navbar__button {
+    position: absolute;
+    right: 1.2rem;
+    top: 13px;
+    font-size: 1rem;
+    padding: 0.5rem 1.2rem;
+  }
+  .navbar__hamburger {
+    display: flex;
+  }
+}
+
+.navbar.scrolled {
+  height: 50px;
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(8px);
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.navbar.scrolled .navbar__logo {
+  transform: translateX(30px);
+}
+
+.navbar.scrolled .navbar__button {
+  transform: translateX(-30px);
+}
+
+/* Dropdown Styles */
+.dropdown {
+  position: relative;
+  display: inline-block;
+  z-index: 99; /* Ensure dropdown itself is above other content */
+}
+
+.dropdown-content {
+  position: absolute;
+  background-color: #f0f0f0; /* Light grey background for dropdown content */
+  min-width: 200px;
+  box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2); /* Re-added for depth */
+  z-index: 100;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(-50%) translateY(10px); /* Combined transforms */
+  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
+  border-radius: 5px;
+  overflow: hidden;
+  left: 50%; /* Center the dropdown */
+  top: 100%; /* Position below the main nav item */
+}
+
+.dropdown:hover .dropdown-content {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0); /* Maintain horizontal centering */
+}
+
+.dropdown-content a {
+  color: black; /* Black text for dropdown items */
+  padding: 12px 16px;
+  text-decoration: none;
+  display: block;
+  text-align: left;
+  white-space: nowrap;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.dropdown-content a:hover {
+  background-color: #e0e0e0; /* Lighter grey on hover */
+  color: #00bcd4;
+}
+
+@media (max-width: 768px) {
+  .navbar__links {
+    gap: 24px;
+    font-size: 1.04rem;
+  }
+  .navbar__button {
+    padding: 0.65rem 1.1rem;
+    font-size: 1.04rem;
+  }
+}
+
+
+
+
+
+
+
+

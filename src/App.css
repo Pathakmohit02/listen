@@ -1,0 +1,142 @@
+#root {
+  width: 100%;
+  height: 100%;
+}
+
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
+}
+
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+.card {
+  padding: 2em;
+}
+
+.read-the-docs {
+  color: #888;
+}
+
+.spotlight-cards-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4rem 2rem;
+  background-color: #fff; /* Light background */
+  text-align: center;
+}
+
+.spotlight-cards-section h2 {
+  font-size: 2.8rem;
+  color: #333;
+  margin-bottom: 1rem;
+}
+
+.spotlight-intro-text {
+  max-width: 800px;
+  font-size: 1.1rem;
+  color: #666;
+  line-height: 1.6;
+  margin-bottom: 3rem;
+}
+
+.spotlight-cards-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+  max-width: 1200px;
+  width: 100%;
+}
+
+.custom-spotlight-card {
+  flex: 0 0 calc(20% - 2rem); /* 5 cards per row */
+  max-width: calc(20% - 2rem);
+  height: 200px; /* Fixed height for cards */
+  background-color: #fff;
+  border: 1px solid #eee;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+}
+
+.custom-spotlight-card:hover {
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  transform: translateY(-5px);
+}
+
+.spotlight-card-content-inner {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+}
+
+.spotlight-card-number {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 1rem;
+}
+
+.spotlight-card-description {
+  font-size: 1rem;
+  color: #333;
+  font-weight: 600;
+  padding: 0 10px;
+}
+
+@media (max-width: 1024px) {
+  .custom-spotlight-card {
+    flex: 0 0 calc(33.33% - 2rem); /* 3 cards per row */
+    max-width: calc(33.33% - 2rem);
+  }
+}
+
+@media (max-width: 768px) {
+  .custom-spotlight-card {
+    flex: 0 0 calc(50% - 2rem); /* 2 cards per row */
+    max-width: calc(50% - 2rem);
+  }
+}
+
+@media (max-width: 480px) {
+  .custom-spotlight-card {
+    flex: 0 0 90%; /* 1 card per row */
+    max-width: 90%;
+  }
+  .spotlight-cards-section h2 {
+    font-size: 2.2rem;
+  }
+  .spotlight-intro-text {
+    font-size: 1rem;
+  }
+}
